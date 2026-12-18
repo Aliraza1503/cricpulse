@@ -2,6 +2,7 @@ services:
   - type: web
     name: cricpulse-ml
     runtime: docker
+    plan: free
     rootDir: ml-service
     dockerfilePath: ./Dockerfile
     healthCheckPath: /health
@@ -12,6 +13,7 @@ services:
   - type: web
     name: cricpulse-server
     runtime: docker
+    plan: free
     rootDir: server
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/health
@@ -19,7 +21,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: PORT
-        value: "4000"
+        value: "10000"
       - key: ML_SERVICE_URL
         fromService:
           type: web
