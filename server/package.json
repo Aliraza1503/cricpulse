@@ -1,0 +1,20 @@
+{
+  "name": "cricpulse-server",
+  "version": "1.0.0",
+  "description": "CricPulse Real-Time WebSocket Gateway & Match Simulation Engine",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.4.2",
+    "socket.io": "^4.8.1",
+    "sql.js": "^1.12.0"
+  }
+}

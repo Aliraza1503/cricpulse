@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: cricpulse-ml
+    runtime: docker
+    rootDir: ml-service
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGIN
+        value: "*"
+
+  - type: web
+    name: cricpulse-server
+    runtime: docker
+    rootDir: server
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: ML_SERVICE_URL
+        fromService:
+          type: web
+          name: cricpulse-ml
+          property: hostport
+      - key: CORS_ORIGIN
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: CRICKET_API_KEY
+        sync: false
+      - key: ADMIN_API_TOKEN
+        generateValue: true
